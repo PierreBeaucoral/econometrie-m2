@@ -1,2 +1,970 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"></html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Correction · Séance 6 – Économétrie · Magistère 3 · TD</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-158031087360bce0ff56dc785ce39e06.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Économétrie · Magistère 3 · TD</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Accueil</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../seances.html"> 
+<span class="menu-text">Séances</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../corrections.html"> 
+<span class="menu-text">Corrections</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../logiciels.html"> 
+<span class="menu-text">Stata et R</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://pierrebeaucoral.github.io/"> <i class="bi bi-house" role="img" aria-label="Site personnel">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#questions-de-préparation" id="toc-questions-de-préparation" class="nav-link active" data-scroll-target="#questions-de-préparation">Questions de préparation</a></li>
+  <li><a href="#exercice-1-décrire-le-panel-et-linstrument" id="toc-exercice-1-décrire-le-panel-et-linstrument" class="nav-link" data-scroll-target="#exercice-1-décrire-le-panel-et-linstrument">Exercice 1 : décrire le panel et l’instrument</a></li>
+  <li><a href="#exercice-2-première-étape-et-forme-réduite" id="toc-exercice-2-première-étape-et-forme-réduite" class="nav-link" data-scroll-target="#exercice-2-première-étape-et-forme-réduite">Exercice 2 : première étape et forme réduite</a></li>
+  <li><a href="#exercice-3-mco-contre-2sls" id="toc-exercice-3-mco-contre-2sls" class="nav-link" data-scroll-target="#exercice-3-mco-contre-2sls">Exercice 3 : MCO contre 2SLS</a></li>
+  <li><a href="#exercice-4-exclusion-et-mesure-de-linstrument" id="toc-exercice-4-exclusion-et-mesure-de-linstrument" class="nav-link" data-scroll-target="#exercice-4-exclusion-et-mesure-de-linstrument">Exercice 4 : exclusion et mesure de l’instrument</a></li>
+  <li><a href="#billet-de-sortie-exemple-de-réponse" id="toc-billet-de-sortie-exemple-de-réponse" class="nav-link" data-scroll-target="#billet-de-sortie-exemple-de-réponse">Billet de sortie (exemple de réponse)</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Correction · Séance 6</h1>
+<p class="subtitle lead">Variables instrumentales en panel</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>Code complet</strong> : <a href="https://pierrebeaucoral.github.io/econometrie-m2/telechargements/TD6_corrige.zip">TD6_corrige.zip</a> (do-file et script R, mêmes résultats). Réplication exacte des tableaux 2 à 4 de Miguel, Satyanath et Sergenti (2004), notés MSS ci-dessous.</p>
+<p>Les chiffres sont ceux de Stata. Sous R, <code>fixest</code> donne les mêmes coefficients ; ses écarts types diffèrent légèrement tant qu’on ne lui impose pas la même correction de petit échantillon (exercice 3, Q2).</p>
+<section id="questions-de-préparation" class="level2">
+<h2 class="anchored" data-anchor-id="questions-de-préparation">Questions de préparation</h2>
+<ol type="1">
+<li><strong>Unité et population.</strong> Le pays-année : 41 pays d’Afrique subsaharienne entre 1981 et 1999, soit 743 observations. Ce n’est pas toute l’Afrique : seuls les pays pour lesquels pluie, PIB et conflit sont mesurés entrent dans l’échantillon.</li>
+<li><strong>Comparaison résumée par <code>gdp_g_l</code>.</strong> Pour un même pays, par rapport à sa propre tendance : la probabilité de conflit une année qui suit une croissance plus faible que d’habitude, comparée à une année qui suit une croissance normale.</li>
+<li><strong>Sens du biais de causalité inverse.</strong> Un conflit détruit de l’activité : il fait baisser la croissance. Même sans aucun effet de la croissance sur le conflit, MCO trouveraient une corrélation négative. Ce biais pousse donc les MCO vers des valeurs <strong>plus négatives</strong>. On verra pourtant que les 2SLS sont plus négatifs que les MCO : d’autres biais dominent, en particulier l’erreur de mesure du PIB, qui atténue les MCO vers zéro.</li>
+<li><strong>Pourquoi l’Afrique subsaharienne.</strong> L’agriculture y pèse lourd dans le PIB et elle est très peu irriguée : la pluie déplace réellement le revenu, et la première étape a une chance d’être forte. En Europe, la pluie n’expliquerait presque rien de la croissance.</li>
+</ol>
+</section>
+<section id="exercice-1-décrire-le-panel-et-linstrument" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-1-décrire-le-panel-et-linstrument">Exercice 1 : décrire le panel et l’instrument</h2>
+<p><strong>Q1.</strong> 41 pays, 19 années (1981–1999), 743 observations : le panel <strong>n’est pas équilibré</strong>. 35 pays sont observés toutes les années, les 6 autres entre 9 et 18 ans (T moyen 18,1).</p>
+<p><strong>Q2.</strong> Écarts types <em>between</em> / <em>within</em> :</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: right;">Moyenne</th>
+<th style="text-align: right;">Between</th>
+<th style="text-align: right;">Within</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>any_prio</code> (conflit ≥ 25 morts)</td>
+<td style="text-align: right;">0,27</td>
+<td style="text-align: right;">0,33</td>
+<td style="text-align: right;">0,30</td>
+</tr>
+<tr class="even">
+<td><code>gdp_g</code> (croissance du PIB par tête)</td>
+<td style="text-align: right;">−0,005</td>
+<td style="text-align: right;">0,016</td>
+<td style="text-align: right;">0,069</td>
+</tr>
+<tr class="odd">
+<td><code>GPCP_g</code> (croissance de la pluie)</td>
+<td style="text-align: right;">0,018</td>
+<td style="text-align: right;">0,029</td>
+<td style="text-align: right;">0,208</td>
+</tr>
+</tbody>
+</table>
+<p>La croissance du PIB et celle de la pluie varient presque entièrement <em>dans le temps</em>, à l’intérieur de chaque pays. Les effets fixes pays retirent donc très peu de la variation de l’instrument, ce qui est une bonne nouvelle pour la première étape. Le conflit, lui, varie autant entre pays que dans le temps : 27 % des pays-années sont en conflit.</p>
+<p><strong>Q3.</strong> <span class="math inline">\(\operatorname{corr}(\Delta R_t, \Delta R_{t-1}) = -0{,}41\)</span>. La pluie revient vers sa moyenne : une année humide est souvent suivie d’une baisse. Les deux instruments sont donc liés mécaniquement, et leurs coefficients doivent se lire ensemble plutôt qu’un par un.</p>
+<p><strong>Q4.</strong> Le graphique ci-dessous résidualise la croissance du PIB et celle de la pluie sur les effets fixes pays et les tendances pays. C’est le <strong>théorème de Frisch-Waugh-Lovell</strong> : la pente de ce nuage est le coefficient qu’on obtiendrait en régressant la croissance du PIB sur celle de la pluie avec ces effets fixes et ces tendances. Le graphique montre ainsi la variation qu’exploite la première étape. Sa pente n’est pas exactement 0,0486 : le graphique ne retire pas la pluie de l’année précédente (<code>GPCP_g_l</code>), contrairement à la régression de l’exercice 2.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/td6_premiere_etape_fwl.png" class="img-fluid figure-img" style="width:85.0%" alt="Nuage de points des résidus : la pente est positive mais faible et le nuage très dispersé."></p>
+<figcaption>Croissance du PIB par tête contre croissance de la pluie, toutes deux résidualisées sur les effets fixes pays et les tendances pays (743 pays-années). La droite est l’ajustement linéaire. Données : MSS (2004).</figcaption>
+</figure>
+</div>
+<p>La pente est positive mais le nuage est très dispersé, et quelques points extrêmes pèsent sur la droite. On voit déjà que l’instrument sera faible.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Stata</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">R</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> trend = <span class="fu">year</span> - 1978</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>xtset ccode <span class="fu">year</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">xtsum</span> any_prio war_prio gdp_g GPCP_g</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>correlate GPCP_g GPCP_g_l</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>reghdfe gdp_g,  absorb(ccode ccode#c.trend) <span class="kw">resid</span>(r_gdp)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>reghdfe GPCP_g, absorb(ccode ccode#c.trend) <span class="kw">resid</span>(r_rain)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="kw">twoway</span> (<span class="kw">scatter</span> r_gdp r_rain) (<span class="kw">lfit</span> r_gdp r_rain)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>mss <span class="ot">&lt;-</span> <span class="fu">mutate</span>(mss, <span class="at">trend =</span> year <span class="sc">-</span> <span class="dv">1978</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(mss<span class="sc">$</span>GPCP_g, mss<span class="sc">$</span>GPCP_g_l)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>r_gdp  <span class="ot">&lt;-</span> <span class="fu">resid</span>(<span class="fu">feols</span>(gdp_g  <span class="sc">~</span> <span class="dv">1</span> <span class="sc">|</span> ccode[trend], <span class="at">data =</span> mss))</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>r_rain <span class="ot">&lt;-</span> <span class="fu">resid</span>(<span class="fu">feols</span>(GPCP_g <span class="sc">~</span> <span class="dv">1</span> <span class="sc">|</span> ccode[trend], <span class="at">data =</span> mss))</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">data.frame</span>(r_rain, r_gdp), <span class="fu">aes</span>(r_rain, r_gdp)) <span class="sc">+</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.35</span>) <span class="sc">+</span> <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="À retenir">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>À retenir
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Avant d’estimer, vérifier que l’instrument varie <em>within</em> : c’est la seule variation qui survit aux effets fixes.</p>
+</div>
+</div>
+</section>
+<section id="exercice-2-première-étape-et-forme-réduite" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-2-première-étape-et-forme-réduite">Exercice 2 : première étape et forme réduite</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: right;">Première étape (<code>gdp_g</code>)</th>
+<th style="text-align: right;">Forme réduite (<code>any_prio</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>GPCP_g</code></td>
+<td style="text-align: right;">0,0486 (0,0170)</td>
+<td style="text-align: right;">−0,0238 (0,0432)</td>
+</tr>
+<tr class="even">
+<td><code>GPCP_g_l</code></td>
+<td style="text-align: right;">0,0280 (0,0142)</td>
+<td style="text-align: right;">−0,1219 (0,0518)</td>
+</tr>
+</tbody>
+</table>
+<p>Effets fixes pays et tendances pays ; écarts types groupés par pays ; 743 observations (MSS, tableau 2 col.&nbsp;3 et tableau 3 col.&nbsp;1).</p>
+<p><strong>Q1.</strong> +10 points de croissance de la pluie augmentent la croissance du PIB de 0,49 point la même année et de 0,28 point l’année suivante (coefficient de <code>GPCP_g_l</code>) : une bonne saison des pluies améliore aussi la récolte et le revenu de l’année d’après.</p>
+<p><strong>Q2.</strong> F conjoint des deux instruments exclus : <strong>4,49</strong>, très en dessous du seuil empirique de 10. Les instruments sont faibles : les 2SLS seront imprécis et biaisés vers les MCO, et les tests <em>t</em> habituels ne sont pas fiables.</p>
+<p><strong>Q3.</strong> +10 points de croissance de la pluie l’an passé réduisent la probabilité de conflit de <strong>1,2 point</strong> cette année. La forme réduite est l’effet causal de la <em>pluie</em> sur le conflit : elle ne suppose rien sur le canal. C’est la restriction d’exclusion qui permet ensuite de l’attribuer au revenu.</p>
+<p><strong>Q4.</strong> Une tendance commune retirerait seulement l’évolution moyenne de tous les pays. Les tendances propres à chaque pays absorbent les évolutions lentes et différentes d’un pays à l’autre : démographie, croissance tendancielle, changements de régime, et éventuelles tendances locales de la pluviométrie. Seuls les écarts annuels à la trajectoire de chaque pays identifient l’effet.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Stata</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">R</a></li></ul>
+<div class="tab-content">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">regress</span> gdp_g GPCP_g GPCP_g_l i.ccode i.ccode#c.trend, <span class="kw">vce</span>(<span class="kw">cluster</span> ccode)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">test</span> GPCP_g GPCP_g_l                          <span class="co">// F conjoint</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">regress</span> any_prio GPCP_g GPCP_g_l i.ccode i.ccode#c.trend, <span class="kw">vce</span>(<span class="kw">cluster</span> ccode)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>fs <span class="ot">&lt;-</span> <span class="fu">feols</span>(gdp_g <span class="sc">~</span> GPCP_g <span class="sc">+</span> GPCP_g_l <span class="sc">|</span> ccode[trend], <span class="at">data =</span> mss, <span class="at">cluster =</span> <span class="sc">~</span>ccode)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>rf <span class="ot">&lt;-</span> <span class="fu">feols</span>(any_prio <span class="sc">~</span> GPCP_g <span class="sc">+</span> GPCP_g_l <span class="sc">|</span> ccode[trend], <span class="at">data =</span> mss, <span class="at">cluster =</span> <span class="sc">~</span>ccode)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co"># F conjoint avec la convention de Stata (tous les paramètres comptés) : 4,49</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>ssc_stata <span class="ot">&lt;-</span> <span class="fu">ssc</span>(<span class="at">adj =</span> <span class="cn">TRUE</span>, <span class="at">fixef.K =</span> <span class="st">"full"</span>, <span class="at">cluster.adj =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">wald</span>(<span class="fu">summary</span>(fs, <span class="at">ssc =</span> ssc_stata), <span class="at">keep =</span> <span class="st">"GPCP"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="À retenir">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>À retenir
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Première étape et forme réduite se lisent avant les 2SLS. La forme réduite est causale sans hypothèse d’exclusion ; c’est elle que les 2SLS « mettent à l’échelle ».</p>
+</div>
+</div>
+</section>
+<section id="exercice-3-mco-contre-2sls" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-3-mco-contre-2sls">Exercice 3 : MCO contre 2SLS</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: right;">MCO</th>
+<th style="text-align: right;">2SLS (≥ 25 morts)</th>
+<th style="text-align: right;">2SLS (≥ 1 000 morts)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>croissance, <span class="math inline">\(t\)</span></td>
+<td style="text-align: right;">−0,21 (0,16)</td>
+<td style="text-align: right;">−1,13 (1,40)</td>
+<td style="text-align: right;">−1,48 (0,82)</td>
+</tr>
+<tr class="even">
+<td>croissance, <span class="math inline">\(t-1\)</span></td>
+<td style="text-align: right;">0,07 (0,16)</td>
+<td style="text-align: right;">−2,55 (1,10)</td>
+<td style="text-align: right;">−0,77 (0,70)</td>
+</tr>
+</tbody>
+</table>
+<p>Effets fixes pays et tendances pays ; écarts types groupés par pays ; 743 observations. Les colonnes 2SLS reproduisent exactement MSS, tableau 4, col.&nbsp;6 et 7.</p>
+<p><strong>Q1.</strong> Les MCO sont proches de zéro, les 2SLS fortement négatifs. Une baisse de 5 points de croissance l’année précédente augmente la probabilité de conflit de <span class="math inline">\(2{,}55 \times 0{,}05 \approx 0{,}127\)</span>, soit 12,7 points, soit près de la moitié de la fréquence moyenne des conflits (27 %). L’écart avec les MCO va dans le sens opposé au biais de causalité inverse (préparation, Q3) : l’erreur de mesure du PIB, qui atténue les MCO, est une explication plausible.</p>
+<p><strong>Q2.</strong> <code>ivregress, small</code> et <code>ivreghdfe</code> donnent les mêmes coefficients, mais les écarts types d’<code>ivreghdfe</code> sont environ 3 % plus petits (1,36 et 1,07 au lieu de 1,40 et 1,10). La différence vient des degrés de liberté. <code>ivregress, small</code> compte les 41 effets fixes et les 41 pentes de tendance comme paramètres. <code>ivreghdfe</code> ne compte pas les effets fixes emboîtés dans les grappes (chaque pays est une grappe) : c’est la convention recommandée dans ce cas (Cameron et Miller, 2015).</p>
+<p><strong>Q3.</strong> Diagnostics lus dans <code>ivreghdfe, ffirst</code> :</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 40%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Diagnostic</th>
+<th style="text-align: right;">Valeur</th>
+<th>Lecture</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>F de Kleibergen-Paap</td>
+<td style="text-align: right;">4,92</td>
+<td>sous la valeur critique</td>
+</tr>
+<tr class="even">
+<td>Stock-Yogo, distorsion de taille 10 % (2 endogènes, 2 instruments)</td>
+<td style="text-align: right;">7,03</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Anderson-Rubin, <span class="math inline">\(F(2,40)\)</span></td>
+<td style="text-align: right;">3,39 (<span class="math inline">\(p = 0{,}044\)</span>)</td>
+<td>rejette « aucun effet » à 5 %, de peu</td>
+</tr>
+</tbody>
+</table>
+<p>Les instruments sont faibles. Le test robuste d’Anderson-Rubin rejette tout de même, de justesse, l’hypothèse jointe que les deux coefficients de croissance sont nuls. Les valeurs critiques de Stock-Yogo sont calculées pour des erreurs i.i.d. : les comparer à un F robuste aux grappes est une convention, pas un test exact.</p>
+<p><strong>Q4.</strong> Sous <span class="math inline">\(H_0 : \beta = \beta_0\)</span>, la variable <span class="math inline">\(y - x\beta_0\)</span> est égale à l’erreur, donc non corrélée aux instruments. Le test d’Anderson-Rubin régresse <span class="math inline">\(y - x\beta_0\)</span> sur les instruments et teste la nullité de leurs coefficients. C’est une forme réduite : sa distribution sous <span class="math inline">\(H_0\)</span> ne dépend pas de la force de la première étape. Des instruments faibles le rendent peu puissant, mais pas trompeur. Sa limite ici : avec deux régresseurs endogènes, il teste les deux coefficients à la fois et ne permet pas d’isoler celui de <span class="math inline">\(t-1\)</span>.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href="">Stata</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href="">R</a></li></ul>
+<div class="tab-content">
+<div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">regress</span> any_prio gdp_g gdp_g_l i.ccode i.ccode#c.trend, <span class="kw">vce</span>(<span class="kw">cluster</span> ccode)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>ivregress 2sls any_prio (gdp_g gdp_g_l = GPCP_g GPCP_g_l) <span class="co">///</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    i.ccode i.ccode#c.trend, <span class="kw">vce</span>(<span class="kw">cluster</span> ccode) small</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>ivreghdfe any_prio (gdp_g gdp_g_l = GPCP_g GPCP_g_l), <span class="co">///</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    absorb(ccode ccode#c.trend) <span class="kw">cluster</span>(ccode) ffirst</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-3-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>iv25 <span class="ot">&lt;-</span> <span class="fu">feols</span>(any_prio <span class="sc">~</span> <span class="dv">1</span> <span class="sc">|</span> ccode[trend] <span class="sc">|</span> gdp_g <span class="sc">+</span> gdp_g_l <span class="sc">~</span> GPCP_g <span class="sc">+</span> GPCP_g_l,</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>              <span class="at">data =</span> mss, <span class="at">cluster =</span> <span class="sc">~</span>ccode)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(iv25, <span class="at">ssc =</span> ssc_stata)     <span class="co"># écarts types d'ivregress, small</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">wald</span>(rf, <span class="at">keep =</span> <span class="st">"GPCP"</span>)            <span class="co"># Anderson-Rubin pour H0 : beta = 0</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="À retenir">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>À retenir
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Avec des instruments faibles, rapporter le F de première étape et un test robuste (Anderson-Rubin), pas seulement le <em>t</em> des 2SLS. Mêmes coefficients et écarts types différents : regarder d’abord la correction de degrés de liberté.</p>
+</div>
+</div>
+</section>
+<section id="exercice-4-exclusion-et-mesure-de-linstrument" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-4-exclusion-et-mesure-de-linstrument">Exercice 4 : exclusion et mesure de l’instrument</h2>
+<p><strong>Q1.</strong> Deux canaux par lesquels la pluie pourrait agir sur le conflit sans passer par le revenu :</p>
+<ul>
+<li><strong>la logistique des combats</strong> : les fortes pluies rendent les routes impraticables et gênent les déplacements des groupes armés ;</li>
+<li><strong>la concurrence pour les ressources</strong> : la sécheresse aggrave les conflits entre éleveurs et agriculteurs pour l’eau et les pâturages, indépendamment du PIB national.</li>
+</ul>
+<p>On peut aussi citer les inondations, les déplacements de population ou la santé. Sarsons (2015) montre que la pluie prédit les émeutes même dans des districts indiens situés en aval de barrages, où elle prédit beaucoup moins le revenu. La restriction d’exclusion ne se teste pas : elle se discute canal par canal.</p>
+<p><strong>Q2.</strong> Le niveau de pluie de l’année précédente se déduit de la définition de la croissance : <code>GPCP[t-1] = GPCP[t] / (1 + GPCP_g[t])</code>. L’identité est vérifiée sur les 702 observations où le retard est observé (écart relatif maximal <span class="math inline">\(2{,}5 \times 10^{-8}\)</span>).</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: right;">Croissances de la pluie</th>
+<th style="text-align: right;">Log des niveaux de pluie</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>croissance, <span class="math inline">\(t-1\)</span></td>
+<td style="text-align: right;">−2,55 (1,07)</td>
+<td style="text-align: right;">−1,78 (1,19)</td>
+</tr>
+<tr class="even">
+<td>F de Kleibergen-Paap</td>
+<td style="text-align: right;">4,9</td>
+<td style="text-align: right;">4,0</td>
+</tr>
+<tr class="odd">
+<td>Anderson-Rubin, <span class="math inline">\(p\)</span></td>
+<td style="text-align: right;">0,04</td>
+<td style="text-align: right;">0,27</td>
+</tr>
+</tbody>
+</table>
+<p>2SLS par <code>ivreghdfe</code>, conflit ≥ 25 morts, effets fixes pays et tendances pays.</p>
+<p>Avec les niveaux, l’effet diminue d’un tiers, l’instrument est encore plus faible, et le test d’Anderson-Rubin ne rejette plus. MSS jugent eux-mêmes leurs résultats en niveaux « broadly similar […] although somewhat weaker » (p.&nbsp;734). Le résultat dépend de la mesure de la pluie : c’est le cœur du débat entre Ciccone (2011) et Miguel et Satyanath (2011). Nos chiffres portent sur l’échantillon de MSS, pas sur les données mises à jour de Ciccone.</p>
+<p><strong>Q3.</strong> <em>Résultat</em> : dans l’échantillon de MSS, une croissance plus faible l’année précédente est suivie d’une probabilité de conflit nettement plus élevée. <em>Hypothèse décisive</em> : la pluie n’agit sur le conflit que par le revenu. <em>Diagnostic</em> : les instruments sont faibles (F de Kleibergen-Paap 4,9), et le rejet d’Anderson-Rubin, déjà limite, disparaît quand on mesure la pluie en niveaux.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-4-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-1" role="tab" aria-controls="tabset-4-1" aria-selected="true" href="">Stata</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-2" role="tab" aria-controls="tabset-4-2" aria-selected="false" href="">R</a></li></ul>
+<div class="tab-content">
+<div id="tabset-4-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-4-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> <span class="kw">double</span> GPCP_lag_derive = GPCP / (1 + GPCP_g)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> <span class="kw">double</span> ln_rain   = <span class="fu">ln</span>(GPCP)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> <span class="kw">double</span> ln_rain_l = <span class="fu">ln</span>(GPCP_lag_derive)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>ivreghdfe any_prio (gdp_g gdp_g_l = ln_rain ln_rain_l), <span class="co">///</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    absorb(ccode ccode#c.trend) <span class="kw">cluster</span>(ccode) ffirst</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-4-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>mss <span class="ot">&lt;-</span> <span class="fu">mutate</span>(mss, <span class="at">ln_rain =</span> <span class="fu">log</span>(GPCP), <span class="at">ln_rain_l =</span> <span class="fu">log</span>(GPCP <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> GPCP_g)))</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>iv25_niv <span class="ot">&lt;-</span> <span class="fu">feols</span>(any_prio <span class="sc">~</span> <span class="dv">1</span> <span class="sc">|</span> ccode[trend] <span class="sc">|</span> gdp_g <span class="sc">+</span> gdp_g_l <span class="sc">~</span> ln_rain <span class="sc">+</span> ln_rain_l,</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>                  <span class="at">data =</span> mss, <span class="at">cluster =</span> <span class="sc">~</span>ccode)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="À retenir">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>À retenir
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Un résultat VI vaut ce que valent son instrument et la façon de le mesurer. Une variante raisonnable de l’instrument qui fait disparaître l’effet doit être rapportée.</p>
+</div>
+</div>
+</section>
+<section id="billet-de-sortie-exemple-de-réponse" class="level2">
+<h2 class="anchored" data-anchor-id="billet-de-sortie-exemple-de-réponse">Billet de sortie (exemple de réponse)</h2>
+<p>L’effet est identifié par les écarts annuels de la pluie à la trajectoire propre de chaque pays : une fois retirés les effets fixes et les tendances pays, une saison plus humide que d’habitude augmente la croissance de l’année suivante, et on compare le conflit qui suit. L’inférence usuelle n’est pas fiable car les instruments sont faibles (F de Kleibergen-Paap 4,9 contre une valeur critique de 7) : les tests <em>t</em> des 2SLS sont trop optimistes, et le test d’Anderson-Rubin ne rejette que de justesse. L’exclusion serait invalidée si la pluie agissait directement sur le conflit, par exemple en coupant les routes ou en attisant la concurrence pour l’eau, indépendamment du revenu national.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/pierrebeaucoral\.github\.io\/econometrie-m2\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Pierre Beaucoral · Magistère 3</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Données : paquets de réplication des auteurs, sous leurs licences respectives.</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

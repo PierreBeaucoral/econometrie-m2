@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://pierrebeaucoral.github.io/econometrie-m2/corrections/td7.html</loc>
+    <lastmod>2026-12-11T16:13:10.603Z</lastmod>
+  </url>
+  <url>
     <loc>https://pierrebeaucoral.github.io/econometrie-m2/seances/s0-revision.html</loc>
     <lastmod>2026-11-25T16:07:56.538Z</lastmod>
   </url>
@@ -35,5 +39,9 @@
   <url>
     <loc>https://pierrebeaucoral.github.io/econometrie-m2/seances/s6.html</loc>
     <lastmod>2026-11-23T15:18:19.502Z</lastmod>
+  </url>
+  <url>
+    <loc>https://pierrebeaucoral.github.io/econometrie-m2/corrections/td6.html</loc>
+    <lastmod>2026-12-11T16:13:10.603Z</lastmod>
   </url>
 </urlset>

@@ -1,7 +1,10 @@
 [
   {
     "listing": "/corrections.html",
-    "items": []
+    "items": [
+      "/corrections/td6.html",
+      "/corrections/td7.html"
+    ]
   },
   {
     "listing": "/seances.html",
